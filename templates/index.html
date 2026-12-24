@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Explorer — 100 Timeless Quotes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <p class="eyebrow">Curated Collection &middot; <span id="total-count-label">100</span> Well-Known Quotes</p>
+      <h1 class="site-title">Quote Explorer</h1>
+      <p class="site-subtitle">Draw a random quote for inspiration, or explore the collection by author and category.</p>
+    </header>
+
+    <main>
+      <!-- Featured Random Quote Spotlight -->
+      <section class="spotlight-card" aria-label="Featured quote">
+        <div class="spotlight-top">
+          <span id="spotlight-status" class="status-pill">Loading quotes&hellip;</span>
+          <span id="quote-number" class="quote-index" aria-hidden="true"></span>
+        </div>
+
+        <div id="spotlight-content" class="spotlight-content" aria-live="polite">
+          <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+          <blockquote id="quote-text" class="quote-text">Loading a timeless quote&hellip;</blockquote>
+          <div class="quote-meta">
+            <button
+              type="button"
+              id="quote-author"
+              class="quote-author"
+              title="Filter quotes by this author"
+            ></button>
+            <div id="quote-categories" class="quote-tags" aria-label="Quote categories"></div>
+          </div>
+        </div>
+
+        <div id="spotlight-empty" class="empty-state hidden" role="status">
+          <p class="empty-title">No matching quotes found</p>
+          <p id="spotlight-empty-detail" class="empty-detail">Try a different author name or category filter.</p>
+          <button type="button" id="btn-empty-reset" class="btn btn-secondary">Reset Filters</button>
+        </div>
+
+        <div class="spotlight-actions">
+          <button type="button" id="btn-random" class="btn btn-primary">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span>New Random Quote</span>
+          </button>
+
+          <button type="button" id="btn-copy" class="btn btn-secondary">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copy-label">Copy Quote</span>
+          </button>
+
+          <button type="button" id="btn-reset" class="btn btn-ghost hidden">Clear Filters</button>
+        </div>
+
+        <p class="keyboard-hint">Tip: press <kbd>Space</kbd> or <kbd>R</kbd> for another random quote.</p>
+      </section>
+
+      <!-- Search and Filter Controls -->
+      <section class="controls-panel" aria-label="Search and filter quotes">
+        <div class="search-row">
+          <label for="author-input" class="control-label">Search by Author</label>
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="author-input"
+              class="search-input"
+              list="authors-datalist"
+              placeholder="Type an author name (e.g., Einstein, Maya Angelou, Mark Twain)..."
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <button
+              type="button"
+              id="btn-clear-author"
+              class="clear-input-btn hidden"
+              aria-label="Clear author search"
+              title="Clear author search"
+            >&times;</button>
+          </div>
+          <datalist id="authors-datalist"></datalist>
+        </div>
+
+        <div class="category-row">
+          <span class="control-label" id="category-label">Filter by Category</span>
+          <div id="category-list" class="category-pills" role="group" aria-labelledby="category-label"></div>
+        </div>
+      </section>
+
+      <!-- Matching Quotes Results Section -->
+      <section class="results-section" aria-label="Matching quotes">
+        <div class="results-header">
+          <div class="results-heading-group">
+            <h2 id="results-title" class="results-title">Collection</h2>
+            <span id="results-count" class="count-badge">100</span>
+          </div>
+          <button type="button" id="btn-toggle-browse" class="btn btn-ghost btn-sm">
+            Browse All 100 Quotes
+          </button>
+        </div>
+
+        <div id="results-grid" class="results-grid hidden"></div>
+
+        <div id="results-empty" class="results-empty hidden" role="status">
+          <p>No quotes match your current filters.</p>
+          <button type="button" id="btn-results-reset" class="btn btn-secondary btn-sm">Show All Quotes</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built with plain vanilla JavaScript, HTML, CSS, and Python Flask.</p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
